@@ -15,4 +15,9 @@ export default defineConfig({
       "node_modules/**",
     ],
   },
+  server: {
+    proxy: {
+      "/api": "http://localhost:5000",
+    },
+  },
 });

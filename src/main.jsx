@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import App from "./App";
+import App, { AppWrapper } from "./App";
 import "./index.css";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -19,7 +19,10 @@ ReactDOM.createRoot(
       position="top-right"
       reverseOrder={false}
     />
+    <AppWrapper>
       <App />
+      </AppWrapper>
+      
     </Provider>
   </React.StrictMode>
 );

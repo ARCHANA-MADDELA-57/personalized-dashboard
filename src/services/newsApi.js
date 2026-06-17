@@ -1,49 +1,17 @@
 import axios from "axios";
 
-const NEWS_KEY =
-  import.meta.env.VITE_NEWS_API_KEY;
+export const fetchNewsAPI = async (categories) => {
+  if (!Array.isArray(categories)) return [];
 
-export const fetchNewsAPI =
-  async (categories) => {
-    if (
-      !Array.isArray(categories)
-    ) {
-      return [];
-    }
+  const requests = categories.map((category) =>
+    axios.get(`http://localhost:5000/api/news?category=${category}`)
+  );
 
-    try {
-      const requests =
-        categories.map(
-          (category) =>
-            axios.get(
-              `https://newsapi.org/v2/top-headlines?country=us&category=${category}&apiKey=${NEWS_KEY}`
-            )
-        );
+  const responses = await Promise.all(requests);
 
-      const responses =
-        await Promise.all(
-          requests
-        );
-
-      let articles = [];
-
-      responses.forEach(
-        (response) => {
-          articles = [
-            ...articles,
-            ...response.data
-              .articles,
-          ];
-        }
-      );
-
-      return articles;
-    } catch (error) {
-      console.error(
-        "News API Error:",
-        error
-      );
-
-      throw error;
-    }
-  };
+  // ✅ IMPORTANT: keep category separate
+  return responses.map((res, index) => ({
+    category: categories[index],
+    articles: res.data.articles,
+  }));
+};

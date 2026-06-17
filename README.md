@@ -6,7 +6,7 @@ A modern and responsive Personalized Content Dashboard built with React, Redux T
 
 Add your deployed Vercel link here:
 
-https://your-vercel-link.vercel.app
+https://personalized-dashboard-seven-pi.vercel.app/
 
 ---
 

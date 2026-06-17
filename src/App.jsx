@@ -9,6 +9,27 @@ import Favorites from "./pages/Favorites";
 import Trending from "./pages/Trending";
 import Settings from "./pages/Settings";
 
+import { useDispatch, useSelector } from "react-redux";
+import { fetchNews } from "./redux/slices/newsSlice";
+import { fetchMovies } from "./redux/slices/movieSlice";
+import { useEffect } from "react";
+
+export function AppWrapper({ children }) {
+  const dispatch = useDispatch();
+
+  const categories =
+    useSelector((state) => state.preferences.categories) || ["technology"];
+
+  const categoryKey = categories.join(",");
+
+  useEffect(() => {
+    dispatch(fetchNews(categories));
+    dispatch(fetchMovies());
+  }, [categoryKey, dispatch]);
+
+  return children;
+}
+
 function App() {
   return (
     <BrowserRouter>
