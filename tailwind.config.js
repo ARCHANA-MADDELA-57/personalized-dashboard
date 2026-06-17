@@ -1,0 +1,12 @@
+export default {
+    content: [
+      "./index.html",
+      "./src/**/*.{js,jsx}",
+    ],
+  
+    plugins: [
+      require(
+        "@tailwindcss/line-clamp"
+      ),
+    ],
+  };
