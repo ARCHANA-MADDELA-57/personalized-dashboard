@@ -4,7 +4,7 @@ export const fetchNewsAPI = async (categories) => {
   if (!Array.isArray(categories)) return [];
 
   const requests = categories.map((category) =>
-    axios.get(`http://localhost:5000/api/news?category=${category}`)
+    axios.get(`https://personalised-dashboard-backend.onrender.com/api/news?category=${category}`)
   );
 
   const responses = await Promise.all(requests);
